@@ -21,34 +21,74 @@
  */
 
 /* eslint-disable no-console */
-document.addEventListener("DOMContentLoaded", () => {
+
+const initLiteYouTube = () => {
 	const ytBlocks = document.querySelectorAll(
-		".wp-block-create-block-lite-youtube",
+		".wp-block-custom-block-lite-youtube",
 	);
 
 	ytBlocks.forEach((block) => {
 		const overlay = block.querySelector(".overlay");
+		const thumbnail = block.querySelector(".thumb");
 		const id = block.dataset.youtubeId;
+		const figure = block.querySelector("figure");
+
+		if (!overlay || !id || !figure) return;
+
+		if (thumbnail && block.dataset.customThumbnail !== "true") {
+			thumbnail.addEventListener(
+				"error",
+				() => {
+					const fallbackUrl = `https://img.youtube.com/vi/${id}/hqdefault.jpg`;
+
+					if (thumbnail.src !== fallbackUrl) {
+						thumbnail.src = fallbackUrl;
+					}
+				},
+				{ once: true },
+			);
+		}
+
 		let isIframeLoaded = false;
 
-		overlay.addEventListener("click", (e) => {
-			e.stopPropagation();
+		const loadVideo = () => {
 			if (isIframeLoaded) return;
-			isIframeLoaded = true;
+
+			isIframeLoaded = true
 
 			const iframe = document.createElement("iframe");
-			iframe.src = `https://www.youtube.com/embed/${id}?feature=oembed`;
+
+			iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1?feature=oembed`;
 			iframe.width = "560";
 			iframe.height = "315";
-			iframe.style.width = "auto";
 			iframe.title = "YouTube video player";
+			iframe.style.display = "block"
 			iframe.frameBorder = "0";
 			iframe.allow =
-				"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+				"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture, web-share";
 			iframe.allowFullscreen = true;
 
-			block.querySelector("figure").replaceWith(iframe);
+			figure.replaceWith(iframe);
+		};
+
+		overlay.addEventListener("click", (e) => {
+			e.preventDefault();
+			e.stopPropagation();
+			loadVideo()
+		});
+
+		overlay.addEventListener("keydown", (e) => {
+			if (e.key === "Enter" || e.key === " ") {
+				e.preventDefault();
+				loadVideo()
+			}
 		});
 	});
-});
+}
+
+if (document.readyState === "loading") {
+	document.addEventListener("DOMContentLoaded", initLiteYouTube);
+} else {
+	initLiteYouTube()
+}
 /* eslint-enable no-console */

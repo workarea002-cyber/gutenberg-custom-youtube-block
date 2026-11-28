@@ -1,11 +1,11 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "create-block/lite-youtube",
-	"version": "1.0.1",
+	"name": "custom-block/lite-youtube",
+	"version": "1.0.2",
 	"title": "Lite Youtube",
 	"category": "widgets",
-	"icon": "smiley",
+	"icon": "youtube",
 	"description": "Example block scaffolded with Create Block tool.",
 	"example": {},
 	"attributes": {
@@ -16,6 +16,10 @@
 				"thumbnail": "https://img.youtube.com/vi/MLpWrANjFbI/hqdefault.jpg",
 				"url": "https://www.youtube.com/watch?v=MLpWrANjFbI"
 			}
+		},
+		"thumbnailQuality": {
+			"type": "string",
+			"default": "hqdefault"
 		},
 		"customImage": {
 			"type": "object",

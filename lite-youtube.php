@@ -1,10 +1,10 @@
 <?php
 /**
  * Plugin Name:       Lite Youtube
- * Description:       Loads iframe only when clicked, reducing load time
- * Version:           1.0.1
- * Requires at least: 6.7
- * Requires PHP:      7.4
+ * Description:       Loads YouTube iframe only when clicked, reducing page load time.
+ * Version:           1.0.2
+ * Requires at least: 6.8
+ * Requires PHP:      8.2
  * Author:            Vedang
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -13,7 +13,7 @@
  * @package CreateBlock
  */
 
-if ( ! defined( 'ABSPATH' ) ) {
+if (!defined('ABSPATH')) {
 	exit; // Exit if accessed directly.
 }
 /**
@@ -24,7 +24,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @see https://make.wordpress.org/core/2025/03/13/more-efficient-block-type-registration-in-6-8/
  * @see https://make.wordpress.org/core/2024/10/17/new-block-type-registration-apis-to-improve-performance-in-wordpress-6-7/
  */
-function create_block_lite_youtube_block_init() {
+function custom_block_lite_youtube_block_init()
+{
 	/**
 	 * Registers the block(s) metadata from the `blocks-manifest.php` and registers the block type(s)
 	 * based on the registered block metadata.
@@ -32,8 +33,8 @@ function create_block_lite_youtube_block_init() {
 	 *
 	 * @see https://make.wordpress.org/core/2025/03/13/more-efficient-block-type-registration-in-6-8/
 	 */
-	if ( function_exists( 'wp_register_block_types_from_metadata_collection' ) ) {
-		wp_register_block_types_from_metadata_collection( __DIR__ . '/build', __DIR__ . '/build/blocks-manifest.php' );
+	if (function_exists('wp_register_block_types_from_metadata_collection')) {
+		wp_register_block_types_from_metadata_collection(__DIR__ . '/build', __DIR__ . '/build/blocks-manifest.php');
 		return;
 	}
 
@@ -43,8 +44,8 @@ function create_block_lite_youtube_block_init() {
 	 *
 	 * @see https://make.wordpress.org/core/2024/10/17/new-block-type-registration-apis-to-improve-performance-in-wordpress-6-7/
 	 */
-	if ( function_exists( 'wp_register_block_metadata_collection' ) ) {
-		wp_register_block_metadata_collection( __DIR__ . '/build', __DIR__ . '/build/blocks-manifest.php' );
+	if (function_exists('wp_register_block_metadata_collection')) {
+		wp_register_block_metadata_collection(__DIR__ . '/build', __DIR__ . '/build/blocks-manifest.php');
 	}
 	/**
 	 * Registers the block type(s) in the `blocks-manifest.php` file.
@@ -52,8 +53,8 @@ function create_block_lite_youtube_block_init() {
 	 * @see https://developer.wordpress.org/reference/functions/register_block_type/
 	 */
 	$manifest_data = require __DIR__ . '/build/blocks-manifest.php';
-	foreach ( array_keys( $manifest_data ) as $block_type ) {
-		register_block_type( __DIR__ . "/build/{$block_type}" );
+	foreach (array_keys($manifest_data) as $block_type) {
+		register_block_type(__DIR__ . "/build/{$block_type}");
 	}
 }
-add_action( 'init', 'create_block_lite_youtube_block_init' );
+add_action('init', 'custom_block_lite_youtube_block_init');

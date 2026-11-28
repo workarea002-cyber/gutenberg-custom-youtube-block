@@ -25,12 +25,15 @@ export default function save({ attributes }) {
 		videoAspectRatio,
 	} = attributes;
 
+	const hasCustomThumbnail = isCustomImage && customImage.url;
+
 	const blockProps = useBlockProps.save({
 		style: {
 			"--img-aspect-ratio": imgAspectRatio,
 			"--video-aspect-ratio": videoAspectRatio,
 		},
 		"data-youtube-id": youtubeData.id,
+		"data-custom-thumbnail": hasCustomThumbnail ? "true" : "false",
 	});
 
 	return (
@@ -38,19 +41,25 @@ export default function save({ attributes }) {
 			<figure>
 				<img
 					className="thumb"
-					src={isCustomImage ? customImage.url : youtubeData.thumbnail}
-					alt="Youtube Thumbnail"
+					src={
+						hasCustomThumbnail
+							? customImage.url
+							: youtubeData.thumbnail
+					}
+					alt={
+						hasCustomThumbnail
+							? customImage.alt || "Custom YouTube thumbnail"
+							: "YouTube video thumbnail"
+					}
 					loading="lazy"
 					fetchPriority="low"
 					decoding="async"
 				/>
-				<div className="overlay">
+				<div className="overlay" role="button" tabIndex={0} aria-label="Play Youtube video">
 					<img
-						loading="lazy"
-						fetchPriority="low"
-						decoding="async"
+
 						src={play}
-						alt="icon"
+						alt=""
 						width={64}
 						height={64}
 					/>

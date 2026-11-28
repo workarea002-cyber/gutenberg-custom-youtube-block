@@ -4,30 +4,29 @@
  *
  * Replace them with your own styles or remove the file completely.
  */
-.wp-block-create-block-lite-youtube {
+.wp-block-custom-block-lite-youtube {
 	overflow: hidden;
-	margin: auto;
-	max-width: 1280px;
 	width: 100%;
-	aspect-ratio: var(--img-aspect-ratio);
+	height: auto;
+	max-width: 1280px;
 
 	iframe {
-		aspect-ratio: var(--video-aspect-ratio);
-		margin: auto;
-		height: 100%;
 		display: block;
+		width: 100%;
+		height: 100%;
+		border: 0;
 	}
 
 	figure {
 		position: relative;
-		margin: 0;
-		aspect-ratio: var(--img-aspect-ratio);
 		width: 100%;
-		margin: auto;
+		height: 100%;
 		border-radius: inherit;
 
 		.thumb {
+			display: block;
 			width: 100%;
+			height: 100%;
 			aspect-ratio: var(--img-aspect-ratio);
 			object-fit: cover;
 			object-position: center;
@@ -35,16 +34,13 @@
 
 		.overlay {
 			position: absolute;
-			top: 0;
-			left: 0;
 			inset: 0;
-			width: 100%;
-			height: 100%;
 			display: flex;
 			align-items: center;
 			justify-content: center;
+			width: 100%;
+			height: 100%;
 			cursor: pointer;
-			aspect-ratio: var(--img-aspect-ratio);
 
 			img {
 				width: 64px;
@@ -54,6 +50,6 @@
 	}
 }
 
-.wp-block-create-block-lite-youtube:has(iframe) {
+.wp-block-custom-block-lite-youtube:has(iframe) {
 	aspect-ratio: var(--video-aspect-ratio);
 }
