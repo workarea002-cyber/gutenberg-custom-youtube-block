@@ -21,6 +21,48 @@
  */
 
 /* eslint-disable no-console */
+const loadYouTubeAPI = () => {
+	if (window.YT && window.YT.Player) {
+		return Promise.resolve();
+	}
+
+	return new Promise((resolve) => {
+		const previousCallback = window.onYouTubeIframeAPIReady;
+
+		window.onYouTubeIframeAPIReady = () => {
+			if (typeof previousCallback === "function") {
+				previousCallback();
+			}
+
+			resolve();
+		};
+
+		if (!document.querySelector(
+			'script[src="https://www.youtube.com/iframe_api"]'
+		)) {
+			const script = document.createElement("script");
+			script.src = "https://www.youtube.com/iframe_api";
+			document.head.appendChild(script);
+		}
+	});
+};
+
+const initYouTubePlayer = (iframe) => {
+	new YT.Player(iframe, {
+		events: {
+			onStateChange: (event) => {
+				iframe.dispatchEvent(
+					new CustomEvent("lite-youtube-state-change", {
+						bubbles: true,
+						detail: {
+							state: event.data,
+						},
+					}),
+				);
+			},
+		},
+	});
+};
 
 const initLiteYouTube = () => {
 	const ytBlocks = document.querySelectorAll(
@@ -58,7 +100,7 @@ const initLiteYouTube = () => {
 
 			const iframe = document.createElement("iframe");
 
-			iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1?feature=oembed`;
+			iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&enablejsapi=1&origin=${encodeURIComponent(window.location.origin)}`;
 			iframe.width = "560";
 			iframe.height = "315";
 			iframe.title = "YouTube video player";
@@ -69,6 +111,10 @@ const initLiteYouTube = () => {
 			iframe.allowFullscreen = true;
 
 			figure.replaceWith(iframe);
+
+			loadYouTubeAPI().then(() => {
+				initYouTubePlayer(iframe);
+			});
 		};
 
 		overlay.addEventListener("click", (e) => {
